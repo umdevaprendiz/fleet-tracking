@@ -1,2 +1,6 @@
 services:
-  
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: fleet_postgres
+    enviroment:
+
