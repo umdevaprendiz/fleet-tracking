@@ -135,7 +135,7 @@ The project compiles, but the only existing test, `contextLoads`, fails today wi
 
 ## Roadmap
 
-- [ ] **1. Setup:** `docker-compose.yaml`, `pom.xml` dependencies, `application.yml`, Flyway migrations, configuration
+- [ ] **1. Setup:** `docker-compose.yaml`, `pom.xml` dependencies, `src/main/resources/application.yml`, Flyway migrations, configuration
 - [ ] **2. Contracts and enums:** enums, records and entities are done; the message contracts (`TelemetryEvent`, DTOs) are missing
 - [ ] **3. Minimal simulator**
 - [ ] **4. Consumption, validation and DLQ**
