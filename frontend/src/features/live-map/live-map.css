@@ -1,30 +1,66 @@
-.live-map {
-  position: relative;
+.live {
   flex: 1;
-  min-height: 70vh;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 236px;
+  min-height: 0;
 }
 
-/* O FleetMap fixa 100vh no próprio estilo; aqui ele passa a ocupar só a área da aba. */
-.live-map .leaflet-container {
+.live-stage {
+  position: relative;
+  isolation: isolate;
+}
+
+.live-views {
+  position: absolute;
+  z-index: 1100;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.live-views button {
+  padding: 5px 12px;
+  font: 13px/1.5 var(--font-body);
+  color: var(--muted);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.live-views button[aria-pressed='true'] {
+  color: var(--bg);
+  background: var(--text);
+}
+
+/* ---------- visão da cidade (FleetMap) ---------- */
+.city {
+  position: absolute;
+  inset: 0;
+}
+
+/* O FleetMap fixa 100vh no próprio estilo; aqui ele passa a ocupar só esta área. */
+.city .leaflet-container {
   position: absolute;
   inset: 0;
   height: auto !important;
   background: #06140e;
 }
 
-/* o mesmo mapa escuro da página "Como funciona" */
-.live-map .leaflet-tile-pane {
+/* o mesmo mapa escuro da visão do caminhão */
+.city .leaflet-tile-pane {
   filter: invert(1) hue-rotate(100deg) brightness(1.05) saturate(0.8);
 }
 
-.live-map .leaflet-bar a,
-.live-map .leaflet-control-attribution {
+.city .leaflet-bar a,
+.city .leaflet-control-attribution {
   background: var(--panel);
   color: var(--text);
   border-color: var(--line);
 }
 
-.live-map .leaflet-control-attribution a {
+.city .leaflet-control-attribution a {
   color: var(--text);
 }
 
@@ -33,9 +69,94 @@
   z-index: 1000;
   top: 10px;
   left: 56px;
+  max-width: calc(100% - 340px);
   margin: 0;
   padding: 6px 10px;
   background: var(--panel);
   border: 1px solid var(--line);
   font-size: 13px;
+}
+
+/* ---------- registros abaixo do mapa ---------- */
+.dock {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  min-height: 0;
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+}
+
+.log {
+  overflow: auto;
+  padding: 12px 16px;
+}
+
+.log + .log {
+  border-left: 1px solid var(--line);
+}
+
+.log table {
+  width: 100%;
+  margin-top: 6px;
+  border-collapse: collapse;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.log th {
+  font-weight: 400;
+  text-align: left;
+  color: var(--muted);
+}
+
+.log th,
+.log td {
+  padding: 2px 12px 2px 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.log tr > :last-child {
+  padding-right: 0;
+}
+
+.log .num {
+  text-align: right;
+}
+
+.log td:first-child {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.log p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.log tr[data-severity='WARNING'] td:nth-child(2) {
+  color: var(--warn);
+}
+
+.log tr[data-severity='CRITICAL'] td:nth-child(2) {
+  color: var(--critical);
+}
+
+@media (max-width: 900px) {
+  .live {
+    grid-template-rows: 62vh auto;
+  }
+
+  .dock {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .log + .log {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .live-note {
+    display: none;
+  }
 }

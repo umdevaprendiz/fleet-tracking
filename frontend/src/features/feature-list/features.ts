@@ -30,6 +30,7 @@ export const EPICS: { name: string; items: { title: string; text: string; status
   {
     name: 'Tela',
     items: [
+      { title: 'Cadastro de caminhões', text: 'Placa, modelo e limite de velocidade.', status: 'Em andamento' },
       { title: 'Mapa ao vivo', text: 'Frota inteira se movendo.', status: 'Em andamento' },
       { title: 'Detalhe e replay', text: 'Ficha do veículo e trajeto percorrido.', status: 'Planejado' },
       { title: 'Central de alertas', text: 'Filtrar, reconhecer e resolver.', status: 'Planejado' },

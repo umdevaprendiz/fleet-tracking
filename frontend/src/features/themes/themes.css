@@ -1,0 +1,331 @@
+/*
+ * As 20 opções. Cada tema troca variáveis: cores, fontes, posição dos blocos
+ * (--areas/--columns), inclinação do mapa (--tilt/--spin) e filtro dos tiles.
+ * Regras com .shell[data-theme] são os enfeites próprios de um tema.
+ */
+[data-theme] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #111111;
+  --muted: #55565c;
+  --accent: #d9480f;
+  --on-accent: #ffffff;
+  --border: 3px solid #111111;
+  --radius: 4px;
+  --shadow: none;
+  --font-body: 'Segoe UI', system-ui, sans-serif;
+  --font-title: var(--font-body);
+  --gap: 20px;
+  --maxw: 1320px;
+  --title-size: clamp(30px, 3.4vw, 50px);
+  --areas: 'hero map' 'goals map' 'feed alerts' 'flow flow';
+  --columns: minmax(0, 2fr) minmax(0, 3fr);
+  --map-h: 440px;
+  --tilt: 52deg;
+  --spin: -22deg;
+  --tile-filter: none;
+  --route: #d9480f;
+  --fog: #ffffff;
+  --cargo: #f1f3f5;
+  --cab: #d9480f;
+  color-scheme: light;
+}
+
+/* 02 Noite operacional */
+[data-theme='02'] {
+  --bg: #0b1220; --surface: #121c30; --text: #e6eefc; --muted: #8fa0bd; --accent: #22d3ee; --on-accent: #06202a;
+  --border: 1px solid #243352; --radius: 14px; --fog: #0b1220; --route: #22d3ee; --cab: #22d3ee;
+  --tile-filter: invert(1) hue-rotate(190deg) brightness(0.85) contrast(0.9);
+  --areas: 'map hero' 'map goals' 'alerts feed' 'flow flow'; --columns: minmax(0, 3fr) minmax(0, 2fr);
+  --tilt: 56deg; color-scheme: dark;
+}
+
+/* 03 Vidro */
+[data-theme='03'] {
+  --bg: #dbe7f3; --surface: rgb(255 255 255 / 68%); --text: #0f2237; --muted: #3f566e; --accent: #1d6fd8;
+  --border: 1px solid rgb(255 255 255 / 80%); --radius: 22px; --shadow: 0 12px 40px rgb(15 34 55 / 18%);
+  --fog: #dbe7f3; --route: #1d6fd8; --cab: #1d6fd8;
+  --areas: 'hero . feed' 'goals . alerts' 'flow flow flow'; --columns: 360px minmax(0, 1fr) 320px;
+  --maxw: none; --tilt: 55deg; --spin: -15deg; --title-size: clamp(28px, 2.6vw, 40px);
+}
+.shell[data-theme='03'] .card,
+.shell[data-theme='03'] .a-hero { backdrop-filter: blur(14px); }
+.shell[data-theme='03'] .a-hero { background: var(--surface); border: var(--border); border-radius: var(--radius); padding: 22px; }
+
+/* 04 Cockpit */
+[data-theme='04'] {
+  --bg: #050a08; --surface: rgb(6 20 14 / 80%); --text: #d8ffe9; --muted: #79b596; --accent: #3dfc9b; --on-accent: #022313;
+  --border: 1px solid rgb(61 252 155 / 45%); --radius: 2px; --shadow: 0 0 22px rgb(61 252 155 / 14%);
+  --font-title: Bahnschrift, 'Segoe UI', sans-serif; --fog: #050a08; --route: #3dfc9b; --cab: #3dfc9b; --cargo: #cfeee0;
+  --tile-filter: invert(1) hue-rotate(100deg) brightness(1.05) saturate(0.8);
+  --areas: 'hero . alerts' 'feed . goals' 'flow flow flow'; --columns: 330px minmax(0, 1fr) 320px;
+  --maxw: none; --tilt: 62deg; --title-size: clamp(26px, 2.4vw, 36px); color-scheme: dark;
+}
+.shell[data-theme='04'] .a-hero { background: var(--surface); border: var(--border); padding: 18px; }
+.shell[data-theme='04'] h2 { text-transform: uppercase; letter-spacing: 0.16em; font-size: 13px; color: var(--accent); }
+
+/* 05 Bento */
+[data-theme='05'] {
+  --bg: #f3efe9; --surface: #ffffff; --text: #23201c; --muted: #6f675e; --accent: #7c5cff;
+  --border: none; --radius: 28px; --shadow: 0 2px 0 rgb(35 32 28 / 8%); --fog: #f3efe9; --route: #7c5cff; --cab: #7c5cff;
+  --areas: 'hero hero map map' 'goals goals map map' 'feed alerts flow flow'; --columns: repeat(4, minmax(0, 1fr));
+  --gap: 16px; --tile-filter: saturate(0.6) brightness(1.04); --tilt: 45deg;
+}
+.shell[data-theme='05'] .a-hero { background: #d9ceff; border-radius: var(--radius); padding: 28px; align-self: stretch; }
+.shell[data-theme='05'] .a-goals { background: #d7f2df; }
+.shell[data-theme='05'] .a-flow { background: #ffe6c7; }
+
+/* 06 Terminal */
+[data-theme='06'] {
+  --bg: #000000; --surface: #050805; --text: #b9f6a5; --muted: #5f9e52; --accent: #7dff5c; --on-accent: #001a00;
+  --border: 1px solid #2a5a22; --radius: 0; --font-body: Consolas, ui-monospace, monospace; --fog: #000000;
+  --route: #7dff5c; --cab: #7dff5c; --cargo: #b9f6a5;
+  --tile-filter: grayscale(1) invert(1) sepia(1) hue-rotate(60deg) saturate(2.2) brightness(0.55);
+  --areas: 'hero hero' 'feed map' 'alerts map' 'goals flow'; --columns: minmax(0, 1fr) minmax(0, 1.6fr);
+  --gap: 10px; --title-size: clamp(26px, 2.8vw, 38px); color-scheme: dark;
+}
+.shell[data-theme='06'] h1::before { content: '> '; color: var(--accent); }
+.shell[data-theme='06'] h2::before { content: '# '; }
+
+/* 07 Editorial */
+[data-theme='07'] {
+  --bg: #f7f1e5; --surface: #f7f1e5; --text: #241c15; --muted: #6b5d4f; --accent: #a3321f;
+  --border: none; --radius: 0; --font-title: Georgia, 'Times New Roman', serif; --font-body: Georgia, serif;
+  --fog: #f7f1e5; --route: #a3321f; --cab: #a3321f; --cargo: #efe4cf; --tile-filter: sepia(0.75) contrast(0.95);
+  --areas: 'hero hero hero' 'goals map map' 'goals feed alerts' 'flow flow flow'; --columns: repeat(3, minmax(0, 1fr));
+  --gap: 28px; --title-size: clamp(42px, 7vw, 104px); --tilt: 46deg; --spin: -8deg;
+}
+.shell[data-theme='07'] .a-hero { border-bottom: 3px double var(--text); padding-bottom: 20px; }
+.shell[data-theme='07'] .card { border-top: 1px solid var(--text); padding-inline: 0; }
+.shell[data-theme='07'] .card.a-map { border: 1px solid var(--text); }
+
+/* 08 Planta técnica */
+[data-theme='08'] {
+  --bg: #0f3d6e; --surface: rgb(255 255 255 / 5%); --text: #f1f7ff; --muted: #a9c6e8; --accent: #ffffff; --on-accent: #0f3d6e;
+  --border: 1.5px dashed rgb(255 255 255 / 70%); --radius: 0; --font-body: Bahnschrift, 'Segoe UI', sans-serif;
+  --fog: #0f3d6e; --route: #ffe066; --cab: #ffe066; --cargo: #ffffff;
+  --tile-filter: grayscale(1) invert(1) sepia(1) hue-rotate(170deg) saturate(3) brightness(0.8);
+  --areas: 'hero hero' 'goals map' 'flow map' 'feed alerts'; --columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  --tilt: 48deg; --spin: -40deg; color-scheme: dark;
+}
+.shell[data-theme='08'] {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 7%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 7%) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* 09 Neobrutalista */
+[data-theme='09'] {
+  --bg: #ffd43b; --surface: #ffffff; --text: #101010; --muted: #333333; --accent: #ff4d6d; --on-accent: #101010;
+  --border: 4px solid #101010; --radius: 0; --shadow: 8px 8px 0 #101010;
+  --font-title: Impact, 'Arial Black', sans-serif; --fog: #ffd43b; --route: #ff4d6d; --cab: #ff4d6d;
+  --tile-filter: contrast(1.25) saturate(1.3);
+  --areas: 'hero hero alerts' 'map map goals' 'map map feed' 'flow flow flow'; --columns: repeat(3, minmax(0, 1fr));
+  --gap: 26px; --title-size: clamp(40px, 5.4vw, 80px);
+}
+.shell[data-theme='09'] h1 { text-transform: uppercase; }
+.shell[data-theme='09'] .a-goals { background: #9ee6ff; }
+
+/* 10 Palco central */
+[data-theme='10'] {
+  --bg: #fbfbfd; --surface: #ffffff; --text: #16161d; --muted: #62636f; --accent: #2b5bd7;
+  --border: 1px solid #e6e7ee; --radius: 18px; --shadow: 0 18px 50px rgb(22 22 29 / 8%); --fog: #fbfbfd;
+  --route: #2b5bd7; --cab: #2b5bd7; --tile-filter: saturate(0.7);
+  --areas: 'hero hero hero' 'map map map' 'goals feed alerts' 'flow flow flow'; --columns: repeat(3, minmax(0, 1fr));
+  --map-h: 520px; --maxw: 1180px; --title-size: clamp(36px, 5vw, 66px); --tilt: 56deg; --spin: -12deg;
+}
+.shell[data-theme='10'] .a-hero { text-align: center; padding-block: 26px 8px; }
+.shell[data-theme='10'] .lead { margin-inline: auto; }
+.shell[data-theme='10'] .actions { justify-content: center; }
+
+/* 11 Fluxo primeiro */
+[data-theme='11'] {
+  --bg: #eefaf8; --surface: #ffffff; --text: #0d2b29; --muted: #49706c; --accent: #0f9d8a;
+  --border: 1px solid #cdeae5; --radius: 12px; --fog: #eefaf8; --route: #0f9d8a; --cab: #0f9d8a;
+  --areas: 'hero hero' 'flow flow' 'map goals' 'map alerts' 'map feed'; --columns: minmax(0, 1.5fr) minmax(0, 1fr);
+}
+.shell[data-theme='11'] .a-flow { border: 2px solid var(--accent); padding: 26px; }
+.shell[data-theme='11'] .pipeline li { border-width: 2px; }
+
+/* 12 Painel SaaS */
+[data-theme='12'] {
+  --bg: #f1f3f7; --surface: #ffffff; --text: #1b2333; --muted: #667085; --accent: #4f46e5;
+  --border: 1px solid #e3e6ee; --radius: 10px; --shadow: 0 1px 3px rgb(27 35 51 / 8%); --fog: #f1f3f7;
+  --route: #4f46e5; --cab: #4f46e5; --tile-filter: saturate(0.5) brightness(1.02);
+  --areas: 'hero feed' 'map feed' 'map alerts' 'goals flow'; --columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  --gap: 16px; --title-size: clamp(26px, 2.4vw, 34px); --tilt: 42deg; --spin: 0deg;
+}
+@media (min-width: 901px) {
+  .shell[data-theme='12'] { flex-direction: row; }
+  .shell[data-theme='12'] .topbar {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 220px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    background: #171c2b;
+    color: #e8ebf4;
+    border: 0;
+  }
+  .shell[data-theme='12'] .tabs { flex-direction: column; margin: 18px 0 0; }
+}
+
+/* 13 Synthwave */
+[data-theme='13'] {
+  --bg: #1a0933; --surface: rgb(46 16 82 / 75%); --text: #fdeaff; --muted: #c49bdc; --accent: #ff4fd8; --on-accent: #2a0635;
+  --border: 1px solid #ff4fd8; --radius: 10px; --shadow: 0 0 24px rgb(255 79 216 / 30%);
+  --font-title: Bahnschrift, 'Segoe UI', sans-serif; --fog: #3b0a63; --route: #00f0ff; --cab: #ff4fd8; --cargo: #9df6ff;
+  --tile-filter: invert(1) hue-rotate(70deg) saturate(2.4) brightness(0.8);
+  --areas: 'hero hero' 'map map' 'goals feed' 'alerts flow'; --columns: minmax(0, 1fr) minmax(0, 1fr);
+  --map-h: 500px; --tilt: 66deg; color-scheme: dark;
+}
+.shell[data-theme='13'] { background: linear-gradient(#1a0933 0%, #3b0a63 45%, #1a0933 100%); }
+.shell[data-theme='13'] h1 { font-style: italic; text-transform: uppercase; text-shadow: 0 0 18px #ff4fd8; }
+
+/* 14 Caderno */
+[data-theme='14'] {
+  --bg: #fdfcf7; --surface: #fffef9; --text: #1f2a44; --muted: #5a6480; --accent: #c92a2a;
+  --border: 2px solid #1f2a44; --radius: 16px 4px 18px 5px; --shadow: 3px 4px 0 rgb(31 42 68 / 15%);
+  --font-body: 'Segoe Print', 'Comic Sans MS', cursive; --font-title: 'Segoe Print', cursive; --fog: #fdfcf7;
+  --route: #c92a2a; --cab: #1f5fbf; --tile-filter: grayscale(0.85) contrast(1.15) brightness(1.08);
+  --areas: 'hero hero' 'goals map' 'alerts feed' 'flow flow'; --columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  --title-size: clamp(28px, 3.6vw, 50px);
+}
+.shell[data-theme='14'] {
+  background-image: linear-gradient(#dbe6f5 1px, transparent 1px), linear-gradient(90deg, #dbe6f5 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.shell[data-theme='14'] .a-goals { rotate: -0.7deg; }
+.shell[data-theme='14'] .a-map { rotate: 0.5deg; }
+.shell[data-theme='14'] .a-alerts { rotate: 0.4deg; }
+
+/* 15 Logística */
+[data-theme='15'] {
+  --bg: #23262b; --surface: #2d3138; --text: #f5f5f4; --muted: #b0b3b9; --accent: #ff8a00; --on-accent: #1c1206;
+  --border: 1px solid #454a53; --radius: 6px; --font-title: Bahnschrift, 'Segoe UI', sans-serif; --fog: #23262b;
+  --route: #ff8a00; --cab: #ff8a00; --tile-filter: grayscale(1) brightness(0.7) contrast(1.15);
+  --areas: 'hero map' 'feed map' 'alerts map' 'goals goals' 'flow flow'; --columns: minmax(0, 2fr) minmax(0, 3fr);
+  color-scheme: dark;
+}
+.shell[data-theme='15'] .topbar { border-bottom: 8px solid; border-image: repeating-linear-gradient(135deg, #ff8a00 0 16px, #111 16px 32px) 8; }
+.shell[data-theme='15'] .card { border-top: 4px solid var(--accent); }
+
+/* 16 Zen */
+[data-theme='16'] {
+  --bg: #ffffff; --surface: #ffffff; --text: #222222; --muted: #8a8a8a; --accent: #222222;
+  --border: none; --radius: 2px; --font-title: 'Segoe UI Light', 'Segoe UI', sans-serif; --fog: #ffffff;
+  --route: #222222; --cab: #444444; --tile-filter: grayscale(1) brightness(1.08) contrast(0.85);
+  --areas: 'hero' 'map' 'goals' 'flow' 'feed' 'alerts'; --columns: minmax(0, 1fr);
+  --maxw: 880px; --gap: 56px; --title-size: clamp(34px, 5vw, 62px); --tilt: 58deg; --spin: -30deg;
+}
+.shell[data-theme='16'] h1 { font-weight: 300; }
+.shell[data-theme='16'] .card { padding-inline: 0; }
+.shell[data-theme='16'] .card.a-map { border-bottom: 1px solid #ddd; }
+
+/* 17 Aurora */
+[data-theme='17'] {
+  --bg: #0d1021; --surface: rgb(255 255 255 / 7%); --text: #f2f4ff; --muted: #a7aed0; --accent: #5eead4; --on-accent: #052b27;
+  --border: 1px solid rgb(255 255 255 / 14%); --radius: 20px; --fog: transparent; --route: #5eead4; --cab: #a78bfa;
+  --tile-filter: invert(1) hue-rotate(200deg) brightness(0.9);
+  --areas: 'map hero' 'map goals' 'map feed' 'map alerts' 'flow flow'; --columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  color-scheme: dark;
+}
+.shell[data-theme='17'] {
+  background:
+    radial-gradient(60% 50% at 15% 10%, rgb(94 234 212 / 25%), transparent),
+    radial-gradient(60% 60% at 90% 30%, rgb(167 139 250 / 30%), transparent),
+    #0d1021;
+}
+@media (min-width: 901px) {
+  .shell[data-theme='17'] .card.a-map { aspect-ratio: 1; align-self: start; position: sticky; top: 20px; border-radius: 50%; min-height: 0; box-shadow: 0 0 80px rgb(94 234 212 / 30%); }
+}
+
+/* 18 Cinema */
+[data-theme='18'] {
+  --bg: #000000; --surface: #0e0e10; --text: #f4efe6; --muted: #97928a; --accent: #e8b04b; --on-accent: #1d1405;
+  --border: none; --radius: 4px; --font-title: Georgia, serif; --fog: #000000; --route: #e8b04b; --cab: #c0392b;
+  --tile-filter: sepia(0.5) brightness(0.6) contrast(1.2) saturate(1.2);
+  --areas: 'map map map' 'hero goals feed' 'flow flow alerts'; --columns: repeat(3, minmax(0, 1fr));
+  --maxw: none; --map-h: 66vh; --tilt: 68deg; color-scheme: dark;
+}
+.shell[data-theme='18'] .how { padding-top: 0; }
+.shell[data-theme='18'] .card.a-map { margin-inline: calc(var(--gap) * -1); border-radius: 0; border-block: 34px solid #000; }
+
+/* 19 Torre de controle */
+[data-theme='19'] {
+  --bg: #0c1512; --surface: #101d19; --text: #e2f3ec; --muted: #84a89b; --accent: #f2c14e; --on-accent: #221a03;
+  --border: 1px solid #24423a; --radius: 8px; --font-title: Bahnschrift, 'Segoe UI', sans-serif; --fog: #0c1512;
+  --route: #f2c14e; --cab: #f2c14e; --tile-filter: grayscale(0.7) invert(1) hue-rotate(180deg) brightness(0.7);
+  --areas: 'hero hero hero' 'alerts map feed' 'goals flow flow'; --columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  --maxw: none; --map-h: 520px; --gap: 14px; --tilt: 40deg; --spin: 0deg; color-scheme: dark;
+}
+.shell[data-theme='19'] .a-map { border-radius: 8px; box-shadow: inset 0 0 0 1px #24423a; }
+
+/* 20 Landing clara */
+[data-theme='20'] {
+  --bg: #f5f9ff; --surface: #ffffff; --text: #0b1b34; --muted: #52627c; --accent: #2563eb;
+  --border: 1px solid #dbe6fb; --radius: 14px; --shadow: 0 24px 60px rgb(37 99 235 / 12%); --fog: #f5f9ff;
+  --route: #2563eb; --cab: #2563eb;
+  --areas: 'hero map' 'flow flow' 'goals goals' 'feed alerts'; --columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  --title-size: clamp(36px, 4.4vw, 62px); --map-h: 460px;
+}
+.shell[data-theme='20'] .goals { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.shell[data-theme='20'] .card.a-map { border-top: 34px solid #dbe6fb; }
+.shell[data-theme='20'] .card.a-map::before {
+  content: '● ● ●';
+  position: absolute;
+  top: -26px;
+  left: 14px;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #7c93bd;
+}
+.shell[data-theme='20'] .card.a-map { overflow: visible; }
+
+/* ---------- temas com o mapa no fundo (03 e 04) ---------- */
+@media (min-width: 901px) {
+  .shell[data-full-map='true'] .how {
+    min-height: calc(100vh - 64px);
+    grid-template-rows: auto 1fr auto;
+    align-content: stretch;
+  }
+  .shell[data-full-map='true'] .how > * {
+    position: relative;
+    z-index: 1;
+  }
+  .shell[data-full-map='true'] .how > .a-map {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    min-height: 0;
+  }
+  .shell[data-full-map='true'] .how > .a-hero,
+  .shell[data-full-map='true'] .how > .card:not(.a-map) {
+    align-self: start;
+  }
+  .shell[data-full-map='true'] .how > .a-flow {
+    align-self: end;
+  }
+  .shell[data-full-map='true'] .topbar {
+    background: var(--surface);
+  }
+  /* no meio, onde nenhum cartão cobre: o crédito do OpenStreetMap precisa aparecer */
+  .shell[data-full-map='true'] .scene-credit {
+    left: 50%;
+    right: auto;
+    bottom: 64px;
+    translate: -50% 0;
+    white-space: nowrap;
+  }
+  .shell[data-full-map='true'] .scene-badge {
+    left: 50%;
+    top: 76px;
+    translate: -50% 0;
+  }
+}

@@ -1,0 +1,120 @@
+/* barra fixa para trocar de opção; neutra de propósito, igual em todos os temas */
+.switcher {
+  position: fixed;
+  z-index: 2000;
+  left: 50%;
+  bottom: 14px;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgb(17 17 20 / 92%);
+  color: #fff;
+  font: 13px/1.3 'Segoe UI', system-ui, sans-serif;
+  white-space: nowrap;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 35%);
+}
+
+.switcher button {
+  font: inherit;
+  color: inherit;
+  background: rgb(255 255 255 / 12%);
+  border: 0;
+  border-radius: 999px;
+  padding: 5px 11px;
+  cursor: pointer;
+}
+
+.switcher button:hover {
+  background: rgb(255 255 255 / 26%);
+}
+
+.switcher span {
+  min-width: 180px;
+  text-align: center;
+}
+
+.gallery {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 20px 96px;
+  --gallery-gap: 16px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: var(--gallery-gap);
+  margin-top: 20px;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  border: 2px solid color-mix(in srgb, var(--text) 25%, transparent);
+  border-radius: 10px;
+}
+
+.option:hover,
+.option[aria-pressed='true'] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+.option small {
+  color: var(--muted);
+}
+
+.thumb {
+  position: relative;
+  display: grid;
+  grid-template-areas: var(--areas);
+  grid-template-columns: var(--columns);
+  grid-auto-rows: minmax(0, 1fr);
+  gap: 3px;
+  height: 128px;
+  overflow: hidden;
+}
+
+/* as larguras em px dos temas de mapa cheio não cabem na miniatura */
+.thumb[data-full-map='true'] {
+  grid-template-columns: 2fr 3fr 2fr;
+}
+
+.t {
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--text) 12%, var(--bg));
+  border: 1px solid color-mix(in srgb, var(--text) 40%, transparent);
+  min-height: 0;
+}
+
+.t-hero {
+  background: color-mix(in srgb, var(--text) 62%, var(--bg));
+}
+
+.t-map {
+  background: var(--accent);
+}
+
+.thumb[data-full-map='true'] .t-map {
+  grid-area: auto !important;
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  z-index: 0;
+}
+
+.thumb[data-full-map='true'] .t:not(.t-map) {
+  position: relative;
+  z-index: 1;
+}

@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;900&display=swap');
+
+/* página clara: preto no branco, com o disco laranja como única cor */
+.objective {
+  --display: 'Big Shoulders Display', Bahnschrift, 'Segoe UI', sans-serif;
+  --ink: #000;
+  --soft: #3d3d3d;
+  --disc: #ff5a1f;
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--ink);
+  background: #fff;
+  color-scheme: light;
+}
+
+.objective h1,
+.objective h2,
+.objective dt {
+  font-family: var(--display);
+}
+
+.objective-hero {
+  padding: 24px 24px 0;
+  text-align: center;
+}
+
+.objective-hero h1 {
+  font-size: clamp(64px, min(9vw, 13vh), 124px);
+  font-weight: 900;
+  line-height: 0.88;
+}
+
+.objective-hero p {
+  max-width: 80ch;
+  margin: 26px auto 0;
+  font-size: 16px;
+  color: var(--soft);
+}
+
+.objective-disc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 18px 24px;
+}
+
+.objective-disc figcaption {
+  text-align: center;
+}
+
+.objective-disc figcaption span {
+  display: block;
+  font-size: 13px;
+  color: var(--soft);
+}
+
+.objective-next {
+  width: min(100% - 48px, 1100px);
+  padding: 32px 0 56px;
+  border-top: 4px solid var(--ink);
+}
+
+.objective-next dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 28px 32px;
+  margin: 0;
+}
+
+.objective-next dt {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.objective-next dd {
+  margin: 8px 0 0;
+  color: var(--soft);
+}
+
+.objective-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px 48px;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--ink);
+}
+
+.objective-flow h2 {
+  font-size: 32px;
+  font-weight: 900;
+}
+
+.objective-flow p {
+  max-width: 62ch;
+  margin: 8px 0 0;
+  color: var(--soft);
+}
+
+.objective .btn.primary {
+  padding: 12px 24px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.objective .btn.primary:hover {
+  color: var(--ink);
+  background: var(--disc);
+}
+
+.objective button:focus-visible {
+  outline-color: var(--ink);
+}
+
+.tacho {
+  width: min(100%, max(340px, calc(100vh - 470px)), 600px);
+  aspect-ratio: 1;
+}
+
+.tacho-paper { fill: var(--disc); }
+.tacho-hub { fill: #fff; stroke: var(--ink); stroke-width: 1.5; }
+.tacho-print { fill: none; stroke: rgb(255 255 255 / 0.6); stroke-width: 0.8; }
+.tacho-limit { fill: none; stroke: var(--ink); stroke-width: 1; stroke-dasharray: 4 4; }
+.tacho-hour { fill: var(--ink); font: 700 10px var(--display); text-anchor: middle; }
+.tacho-scale { fill: var(--ink); font: 700 9px var(--display); text-anchor: middle; }
+.tacho-trace { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
+.tacho-over { stroke: var(--ink); stroke-width: 2.8; }
+.tacho-drive { fill: none; stroke: var(--ink); stroke-width: 7; }
+.tacho-rest { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.tacho-distance { fill: none; stroke: #fff; stroke-width: 1; }
+.tacho-field { fill: var(--ink); font: 600 11px var(--font-title); text-anchor: middle; }
+.tacho-speed { fill: var(--ink); font: 900 34px var(--display); text-anchor: middle; }
+.tacho-stylus { fill: var(--ink); }

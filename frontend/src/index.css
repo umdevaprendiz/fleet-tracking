@@ -1,7 +1,7 @@
 :root {
   --bg: #0e1012;
-  --panel: #15181b;
-  --line: #292e33;
+  --panel: #000000;
+  --line: #ffffff;
   --text: #e4e2dd;
   --muted: #8b9198;
   --warn: #e0a526;
@@ -43,6 +43,31 @@ button:focus-visible,
 a:focus-visible {
   outline: 2px solid var(--text);
   outline-offset: 2px;
+}
+
+.btn {
+  padding: 7px 14px;
+  font: inherit;
+  color: var(--text);
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  border-color: var(--muted);
+}
+
+.btn.primary {
+  color: var(--bg);
+  background: var(--text);
+  border-color: var(--text);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
 
 .app {

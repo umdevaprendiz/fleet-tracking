@@ -1,18 +1,20 @@
 import { useState } from 'react'
 import { FeatureList } from './features/feature-list/FeatureList'
-import { HowItWorks } from './features/how-it-works/HowItWorks'
 import { LiveMap } from './features/live-map/LiveMap'
+import { ObjectivePage } from './features/objective/ObjectivePage'
+import { VehiclesPage } from './features/vehicles/VehiclesPage'
 
 const TABS = [
-  { id: 'como', label: 'Como funciona' },
+  { id: 'objetivo', label: 'Objetivo' },
+  { id: 'cadastro', label: 'Cadastro' },
+  { id: 'mapa', label: 'Mapa ao vivo' },
   { id: 'funcionalidades', label: 'Funcionalidades' },
-  { id: 'ao-vivo', label: 'Mapa ao vivo' },
 ] as const
 
 type Tab = (typeof TABS)[number]['id']
 
 function App() {
-  const [tab, setTab] = useState<Tab>('como')
+  const [tab, setTab] = useState<Tab>('objetivo')
 
   return (
     <div className="app">
@@ -33,9 +35,10 @@ function App() {
       </header>
 
       <main>
-        {tab === 'como' && <HowItWorks />}
+        {tab === 'objetivo' && <ObjectivePage onRegister={() => setTab('cadastro')} />}
+        {tab === 'cadastro' && <VehiclesPage />}
+        {tab === 'mapa' && <LiveMap />}
         {tab === 'funcionalidades' && <FeatureList />}
-        {tab === 'ao-vivo' && <LiveMap />}
       </main>
     </div>
   )
