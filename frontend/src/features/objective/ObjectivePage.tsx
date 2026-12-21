@@ -1,6 +1,8 @@
 import { useTruckSimulation } from '../simulation/useTruckSimulation'
-import { GOALS } from './content'
+import { CompletingPhrase } from './CompletingPhrase'
+import { MapBackdrop } from './MapBackdrop'
 import { TachographDisc } from './TachographDisc'
+import { TopicBands } from './TopicBands'
 import './objective.css'
 
 export function ObjectivePage({ onRegister }: { onRegister: () => void }) {
@@ -8,15 +10,14 @@ export function ObjectivePage({ onRegister }: { onRegister: () => void }) {
 
   return (
     <div className="objective">
+      <MapBackdrop truckRef={truckRef} />
+
       <header className="objective-hero">
         <h1>
           Sua frota <br />
           organizada
         </h1>
-        <p>
-          Nosso objetivo é deixar sua frota mais organizada! Problemas como: localização, coordenadas, avisos,
-          notificações, trajetos... Resolvidos! Faça parte desse projeto!
-        </p>
+        <CompletingPhrase />
       </header>
 
       <figure className="objective-disc">
@@ -30,29 +31,7 @@ export function ObjectivePage({ onRegister }: { onRegister: () => void }) {
         </figcaption>
       </figure>
 
-      <div className="objective-next">
-        <dl>
-          {GOALS.map((goal) => (
-            <div key={goal.title}>
-              <dt>{goal.title}</dt>
-              <dd>{goal.text}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="objective-flow">
-          <div>
-            <h2>Caminho do dado</h2>
-            <p>
-              O caminhão publica a posição no Kafka. O processador valida e aplica as regras. O Redis guarda a
-              posição atual, o PostGIS guarda o histórico, e o WebSocket leva as novidades até o mapa.
-            </p>
-          </div>
-          <button type="button" className="btn primary" onClick={onRegister}>
-            Cadastrar caminhão
-          </button>
-        </div>
-      </div>
+      <TopicBands onRegister={onRegister} />
     </div>
   )
 }

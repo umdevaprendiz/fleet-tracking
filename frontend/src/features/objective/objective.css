@@ -17,11 +17,68 @@
 
 .objective h1,
 .objective h2,
+.objective h3,
 .objective dt {
   font-family: var(--display);
 }
 
+/* mapa ao fundo: fica parado na tela enquanto o texto passa por cima */
+.objective > .backdrop {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  align-self: stretch;
+  height: 100vh;
+  margin-bottom: -100vh;
+  overflow: hidden;
+}
+
+.objective > :not(.backdrop) {
+  position: relative;
+  z-index: 1;
+}
+
+/* o mapa começa fora da tela à esquerda para o caminhão aparecer ao lado do disco, não atrás */
+.backdrop-map {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: -60%;
+}
+
+.backdrop-map .scene-badge,
+.backdrop-map .scene-credit,
+.backdrop-map .truck-bubble {
+  display: none;
+}
+
+/* escurece e desfoca tudo, menos o círculo em volta do caminhão */
+.backdrop-veil {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.35);
+  backdrop-filter: blur(5px);
+  mask-image: radial-gradient(circle at 20% 60%, transparent 110px, #000 250px);
+}
+
+.backdrop-credit {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 1px 6px;
+  font-size: 11px;
+  color: #000;
+  background: rgb(255 255 255 / 0.85);
+}
+
+.objective-hero,
+.objective-disc {
+  color: #fff;
+}
+
 .objective-hero {
+  align-self: stretch;
   padding: 24px 24px 0;
   text-align: center;
 }
@@ -32,11 +89,27 @@
   line-height: 0.88;
 }
 
-.objective-hero p {
-  max-width: 80ch;
-  margin: 26px auto 0;
-  font-size: 16px;
-  color: var(--soft);
+.completing {
+  margin-top: 30px;
+}
+
+.completing p {
+  margin: 0;
+  font: 700 30px/1.1 var(--display);
+}
+
+.completing .completing-end {
+  min-height: 1.1em;
+  font: 900 clamp(30px, 4.4vw, 56px) / 1.1 var(--display);
+  animation: completing-rise 0.35s ease-out;
+}
+
+@keyframes completing-rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .completing .completing-end { animation: none; }
 }
 
 .objective-disc {
@@ -56,7 +129,7 @@
 .objective-disc figcaption span {
   display: block;
   font-size: 13px;
-  color: var(--soft);
+  color: #e2e2e2;
 }
 
 .objective-next {
@@ -65,52 +138,12 @@
   border-top: 4px solid var(--ink);
 }
 
-.objective-next dl {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 28px 32px;
-  margin: 0;
-}
-
-.objective-next dt {
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.05;
-}
-
-.objective-next dd {
-  margin: 8px 0 0;
-  color: var(--soft);
-}
-
-.objective-flow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px 48px;
-  margin-top: 40px;
-  padding-top: 28px;
-  border-top: 1px solid var(--ink);
-}
-
-.objective-flow h2 {
-  font-size: 32px;
-  font-weight: 900;
-}
-
-.objective-flow p {
-  max-width: 62ch;
-  margin: 8px 0 0;
-  color: var(--soft);
-}
-
 .objective .btn.primary {
   padding: 12px 24px;
   font-weight: 600;
-  color: #fff;
-  background: var(--ink);
-  border-color: var(--ink);
+  color: var(--ink);
+  background: #fff;
+  border-color: #fff;
 }
 
 .objective .btn.primary:hover {
@@ -119,7 +152,7 @@
 }
 
 .objective button:focus-visible {
-  outline-color: var(--ink);
+  outline-color: #fff;
 }
 
 .tacho {
@@ -141,3 +174,100 @@
 .tacho-field { fill: var(--ink); font: 600 11px var(--font-title); text-anchor: middle; }
 .tacho-speed { fill: var(--ink); font: 900 34px var(--display); text-anchor: middle; }
 .tacho-stylus { fill: var(--ink); }
+
+/* faixas alternadas da parte de baixo */
+.bands section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: 32px;
+  padding: 34px 32px;
+  color: #fff;
+  background: rgb(0 0 0 / 0.55);
+}
+
+.bands section:nth-child(even) {
+  color: var(--ink);
+  background: #fff;
+}
+
+.bands section:nth-child(even) h2 {
+  order: 2;
+}
+
+.bands h2 {
+  font-size: clamp(28px, 3.8vw, 46px);
+  font-weight: 900;
+  line-height: 1.05;
+}
+
+.bands p {
+  max-width: 68ch;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.bands section:nth-child(even) p {
+  color: var(--soft);
+}
+
+.bands ul {
+  margin: 14px 0 0;
+  padding: 0;
+  font-size: 15px;
+  list-style: none;
+}
+
+.bands li {
+  position: relative;
+  padding: 4px 0 4px 22px;
+}
+
+.bands li::before {
+  content: '';
+  position: absolute;
+  top: 0.75em;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  background: var(--disc);
+}
+
+.bands-cta {
+  margin-top: 36px;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .bands section {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 24px 18px;
+  }
+
+  .bands section:nth-child(even) h2 {
+    order: 0;
+  }
+}
+
+/* em tela estreita quem rola é a página; sem isto o mapa não fica preso */
+@media (max-width: 900px) {
+  main:has(.backdrop) {
+    overflow: visible;
+  }
+
+  .backdrop-credit {
+    top: auto;
+    bottom: 6px;
+  }
+}
+
+@media (max-width: 700px) {
+  .backdrop-map {
+    left: -70%;
+  }
+
+  .backdrop-veil {
+    mask-image: radial-gradient(circle at 15% 60%, transparent 80px, #000 180px);
+  }
+}
