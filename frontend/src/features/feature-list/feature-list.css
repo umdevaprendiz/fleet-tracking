@@ -1,0 +1,47 @@
+.feature-page {
+  width: 100%;
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 28px 20px 48px;
+}
+
+.feature-page p {
+  margin: 4px 0 20px;
+  color: var(--muted);
+}
+
+.feature-page table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.feature-page th,
+.feature-page td {
+  padding: 8px 12px 8px 0;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.feature-page thead th {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.feature-page .group th {
+  padding-top: 26px;
+  font: 600 15px/1.4 var(--font-title);
+}
+
+.feature-page td:nth-child(2) {
+  color: var(--muted);
+}
+
+.feature-page td:nth-child(3) {
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.feature-page td[data-status='Em andamento'] {
+  color: var(--warn);
+}

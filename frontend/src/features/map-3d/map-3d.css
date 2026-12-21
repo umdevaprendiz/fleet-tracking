@@ -1,0 +1,317 @@
+/* O "mapa deitado": o Leaflet é plano e o CSS inclina o plano inteiro em 3D. */
+.scene {
+  --tilt: 62deg;
+  --spin: -22deg; /* na câmera "chase" o TiltedMap recalcula a cada quadro */
+  --sky: #050a08;
+  --tile-filter: invert(1) hue-rotate(100deg) brightness(1.05) saturate(0.8);
+  --route: #3dfc9b;
+  --cargo: #cfeee0;
+  --cab: #3dfc9b;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  perspective: 1300px;
+  perspective-origin: 50% 40%;
+  background: var(--sky);
+  isolation: isolate;
+}
+
+.scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--sky) 0%, transparent 30%);
+}
+
+.plane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(900px, 175%, 2200px);
+  aspect-ratio: 1;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateX(var(--tilt)) rotateZ(var(--spin));
+}
+
+.scene-chase .plane {
+  top: 62%;
+}
+
+.surface {
+  position: absolute;
+  inset: 0;
+}
+
+.surface.leaflet-container {
+  background: #06140e;
+}
+
+.surface .leaflet-tile-pane {
+  filter: var(--tile-filter);
+}
+
+.surface .route-line {
+  stroke: var(--route);
+  stroke-width: 6;
+  stroke-opacity: 0.85;
+  fill: none;
+}
+
+.surface .zone {
+  stroke-width: 3;
+  stroke-dasharray: 8 8;
+  fill-opacity: 0.18;
+}
+
+.surface .zone-school {
+  stroke: #f5a623;
+  fill: #f5a623;
+}
+
+.surface .zone-restricted {
+  stroke: #e5484d;
+  fill: #e5484d;
+}
+
+/* ---------- caminhão ---------- */
+.truck {
+  --truck-scale: 2;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+.scene-follow .truck {
+  --truck-scale: 2.1;
+}
+
+.scene-chase .truck {
+  --truck-scale: 2.3;
+}
+
+.truck-body {
+  position: absolute;
+  transform-style: preserve-3d;
+  transform: rotateZ(var(--heading, 0deg)) scale3d(var(--truck-scale), var(--truck-scale), var(--truck-scale));
+}
+
+.truck-shadow {
+  position: absolute;
+  left: -26px;
+  top: -11px;
+  width: 52px;
+  height: 24px;
+  border-radius: 8px;
+  background: rgb(0 0 0 / 35%);
+  filter: blur(4px);
+  transform: translateZ(0.5px);
+}
+
+.box {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--l);
+  height: var(--w);
+  transform-style: preserve-3d;
+}
+
+.box > i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  background: var(--c);
+}
+
+.box > .top {
+  width: var(--l);
+  height: var(--w);
+  transform: translateZ(calc(var(--z) + var(--h)));
+}
+
+.box > .north,
+.box > .south {
+  width: var(--l);
+  height: var(--h);
+  transform-origin: 0 0;
+  transform: translateZ(var(--z)) rotateX(90deg);
+  filter: brightness(0.82);
+}
+
+.box > .south {
+  top: var(--w);
+  filter: brightness(0.7);
+}
+
+.box > .west,
+.box > .east {
+  width: var(--h);
+  height: var(--w);
+  transform-origin: 0 0;
+  transform: translateZ(var(--z)) rotateY(-90deg);
+  filter: brightness(0.6);
+}
+
+.box > .east {
+  left: var(--l);
+  filter: brightness(0.92);
+}
+
+.wheel {
+  --l: 8px;
+  --w: 3px;
+  --h: 8px;
+  --z: 0px;
+  --c: #16181d;
+}
+
+.wheel > i {
+  border-radius: 3px;
+}
+
+.w1 { --x: -22px; --y: -10px; }
+.w2 { --x: -12px; --y: -10px; }
+.w3 { --x: 13px; --y: -10px; }
+.w4 { --x: -22px; --y: 7px; }
+.w5 { --x: -12px; --y: 7px; }
+.w6 { --x: 13px; --y: 7px; }
+
+.chassis {
+  --x: -23px;
+  --y: -7px;
+  --l: 46px;
+  --w: 14px;
+  --h: 3px;
+  --z: 4px;
+  --c: #2b2f36;
+}
+
+.cargo {
+  --x: -23px;
+  --y: -9px;
+  --l: 31px;
+  --w: 18px;
+  --h: 19px;
+  --z: 7px;
+  --c: var(--cargo);
+}
+
+.cargo > .north,
+.cargo > .south {
+  background: linear-gradient(to bottom, var(--cargo) 40%, var(--cab) 40% 62%, var(--cargo) 62%);
+}
+
+.cab {
+  --x: 10px;
+  --y: -8.5px;
+  --l: 13px;
+  --w: 17px;
+  --h: 15px;
+  --z: 7px;
+  --c: var(--cab);
+}
+
+/* lanternas na traseira */
+.cargo > .west {
+  background:
+    linear-gradient(#e5484d, #e5484d) 3px 2px / 3px 4px no-repeat,
+    linear-gradient(#e5484d, #e5484d) 3px 12px / 3px 4px no-repeat,
+    var(--cargo);
+}
+
+/* o para-brisa fica na face da frente */
+.cab > .east {
+  background: linear-gradient(to right, var(--cab) 45%, #9fd4ff 45% 85%, var(--cab) 85%);
+}
+
+.truck-ping {
+  position: absolute;
+  left: -40px;
+  top: -40px;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 3px solid var(--route);
+  transform: translateZ(1px);
+  animation: ping 1s ease-out infinite;
+}
+
+@keyframes ping {
+  from { scale: 0.25; opacity: 1; }
+  to { scale: 1.5; opacity: 0; }
+}
+
+/* desfaz a inclinação do plano para o balão ficar de frente para a tela */
+.truck-bubble {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: max-content;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #111827;
+  color: #fff;
+  font: 600 12px/1.4 ui-monospace, Consolas, monospace;
+  transform:
+    translateZ(108px)
+    rotateZ(calc(var(--spin) * -1))
+    rotateX(calc(var(--tilt) * -1))
+    translate(-50%, -100%);
+}
+
+.truck[data-state='stopped'] .truck-bubble {
+  background: #b45309;
+}
+
+.truck[data-state='offline'] .truck-bubble {
+  background: #b91c1c;
+}
+
+.truck[data-state='offline'] .truck-ping {
+  animation: none;
+  opacity: 0;
+}
+
+.truck[data-state='offline'] .box > i {
+  animation: blink 0.6s steps(2) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0.25; }
+}
+
+.scene-badge,
+.scene-credit {
+  position: absolute;
+  z-index: 6;
+  font-size: 11px;
+  border-radius: 999px;
+  padding: 3px 9px;
+  background: rgb(255 255 255 / 85%);
+  color: #111;
+}
+
+.scene-badge {
+  left: 10px;
+  top: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.scene-credit {
+  right: 8px;
+  bottom: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .truck-ping {
+    animation: none;
+  }
+}

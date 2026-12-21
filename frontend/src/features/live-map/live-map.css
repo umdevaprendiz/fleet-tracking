@@ -1,0 +1,41 @@
+.live-map {
+  position: relative;
+  flex: 1;
+  min-height: 70vh;
+}
+
+/* O FleetMap fixa 100vh no próprio estilo; aqui ele passa a ocupar só a área da aba. */
+.live-map .leaflet-container {
+  position: absolute;
+  inset: 0;
+  height: auto !important;
+  background: #06140e;
+}
+
+/* o mesmo mapa escuro da página "Como funciona" */
+.live-map .leaflet-tile-pane {
+  filter: invert(1) hue-rotate(100deg) brightness(1.05) saturate(0.8);
+}
+
+.live-map .leaflet-bar a,
+.live-map .leaflet-control-attribution {
+  background: var(--panel);
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.live-map .leaflet-control-attribution a {
+  color: var(--text);
+}
+
+.live-note {
+  position: absolute;
+  z-index: 1000;
+  top: 10px;
+  left: 56px;
+  margin: 0;
+  padding: 6px 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  font-size: 13px;
+}
