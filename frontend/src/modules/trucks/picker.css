@@ -1,0 +1,79 @@
+.truck-picker {
+  min-width: 0;
+  margin: 14px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.truck-picker legend {
+  margin-bottom: 4px;
+  padding: 0;
+}
+
+/* mesmo asfalto do pátio; fora do mapa é preciso definir as cores do caminhão */
+.truck-options {
+  --cab: #3dfc9b;
+  --cargo: #cfeee0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.truck-options label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 6px;
+  font-size: 12px;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--muted);
+  background: #1b1e21;
+  cursor: pointer;
+}
+
+.truck-options label:hover {
+  color: var(--text);
+}
+
+.truck-options label:has(input:checked) {
+  color: var(--text);
+  background: #2b2f34;
+  outline: 2px solid var(--text);
+  outline-offset: -2px;
+}
+
+.truck-options label:has(input:focus-visible) {
+  outline: 2px dashed var(--text);
+  outline-offset: -2px;
+}
+
+.truck-options input {
+  position: absolute;
+  opacity: 0;
+}
+
+.thumb {
+  position: relative;
+  height: 64px;
+  overflow: hidden;
+  perspective: 600px;
+  pointer-events: none;
+}
+
+.thumb-floor,
+.thumb-truck {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.thumb-floor {
+  left: 50%;
+  top: 72%;
+  transform: rotateX(62deg) rotateZ(28deg) scale3d(1.03, 1.03, 1.03);
+}
+
+/* leva o meio de cada caminhão para o meio do quadro */
+.thumb-truck {
+  transform: translateX(var(--center));
+}

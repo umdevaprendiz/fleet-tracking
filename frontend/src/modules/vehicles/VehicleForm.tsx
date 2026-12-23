@@ -1,5 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { SPEED_LIMIT } from '../simulation/useTruckSimulation'
+import type { TruckShape } from '../trucks/catalog'
+import { TruckPicker } from '../trucks/TruckPicker'
 import { LicensePlate } from './LicensePlate'
 import { isValidPlate, normalizePlate } from './plateFormat'
 import type { Vehicle } from './types'
@@ -23,6 +25,7 @@ export function VehicleForm({ slot, vehicles, onSave, onCancel }: Props) {
   const [code, setCode] = useState(() => nextCode(vehicles))
   const [model, setModel] = useState('')
   const [limit, setLimit] = useState('')
+  const [shape, setShape] = useState<TruckShape>('bau')
 
   const samePlate = vehicles.find((vehicle) => vehicle.plate === plate)
   const sameCode = vehicles.find((vehicle) => vehicle.id === code.trim())
@@ -40,6 +43,7 @@ export function VehicleForm({ slot, vehicles, onSave, onCancel }: Props) {
       speedLimitKmh: limit === '' ? null : Number(limit),
       active: true,
       createdAt: new Date().toISOString(),
+      shape,
       slot,
     })
   }
@@ -85,6 +89,8 @@ export function VehicleForm({ slot, vehicles, onSave, onCancel }: Props) {
             <input value={limit} inputMode="numeric" onChange={(event) => setLimit(event.target.value)} placeholder={`${SPEED_LIMIT} (padrão)`} />
           </label>
           {!limitOk && <p className="error">Informe um número inteiro de 1 a 200.</p>}
+
+          <TruckPicker value={shape} onChange={setShape} />
         </>
       )}
 

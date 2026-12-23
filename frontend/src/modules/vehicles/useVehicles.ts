@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
+import { shapeInfo } from '../trucks/catalog'
 import type { Vehicle } from './types'
 
 const KEY = 'fleet-vehicles'
@@ -6,7 +7,9 @@ const KEY = 'fleet-vehicles'
 function load(): Vehicle[] {
   try {
     const data: unknown = JSON.parse(localStorage.getItem(KEY) ?? '[]')
-    return Array.isArray(data) ? (data as Vehicle[]) : []
+    if (!Array.isArray(data)) return []
+    // cadastros feitos antes de existir o tipo de caminhão viram baú
+    return (data as Vehicle[]).map((vehicle) => ({ ...vehicle, shape: shapeInfo(vehicle.shape).id }))
   } catch {
     return []
   }
