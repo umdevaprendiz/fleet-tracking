@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { FeatureList } from './features/feature-list/FeatureList'
-import { LiveMap } from './features/live-map/LiveMap'
-import { ObjectivePage } from './features/objective/ObjectivePage'
-import { VehiclesPage } from './features/vehicles/VehiclesPage'
+import { FeatureList } from './modules/feature-list/FeatureList'
+import { LiveMap } from './modules/live-map/LiveMap'
+import { ObjectivePage } from './modules/objective/ObjectivePage'
+import { VehiclesPage } from './modules/vehicles/VehiclesPage'
 
 const TABS = [
   { id: 'objetivo', label: 'Objetivo' },
