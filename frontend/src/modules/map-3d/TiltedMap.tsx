@@ -4,6 +4,7 @@ import 'leaflet/dist/leaflet.css'
 import { ROUTE } from '../simulation/route'
 import { ZONES } from '../simulation/geo'
 import type { TruckState } from '../simulation/types'
+import { pageShape } from '../trucks/pageShape'
 import { Truck } from './Truck'
 import './map-3d.css'
 
@@ -120,7 +121,7 @@ export function TiltedMap({ truckRef, camera }: Props) {
     <div className={`scene scene-${camera}`} ref={sceneRef}>
       <div className="plane">
         <div className="surface" ref={surfaceRef} />
-        <Truck ref={truckElRef} bubbleRef={bubbleRef} />
+        <Truck ref={truckElRef} bubbleRef={bubbleRef} shape={pageShape} />
       </div>
       <span className="scene-badge">Simulação</span>
       <a className="scene-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
