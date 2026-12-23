@@ -97,137 +97,18 @@
 .truck-body {
   position: absolute;
   transform-style: preserve-3d;
-  transform: rotateZ(var(--heading, 0deg)) scale3d(var(--truck-scale), var(--truck-scale), var(--truck-scale));
+  --size: calc(var(--truck-scale) * var(--model-scale, 1));
+  transform: rotateZ(var(--heading, 0deg)) scale3d(var(--size), var(--size), var(--size));
 }
 
 .truck-shadow {
   position: absolute;
-  left: -26px;
   top: -11px;
-  width: 52px;
   height: 24px;
   border-radius: 8px;
   background: rgb(0 0 0 / 35%);
   filter: blur(4px);
   transform: translateZ(0.5px);
-}
-
-.box {
-  position: absolute;
-  left: var(--x);
-  top: var(--y);
-  width: var(--l);
-  height: var(--w);
-  transform-style: preserve-3d;
-}
-
-.box > i {
-  position: absolute;
-  left: 0;
-  top: 0;
-  display: block;
-  background: var(--c);
-}
-
-.box > .top {
-  width: var(--l);
-  height: var(--w);
-  transform: translateZ(calc(var(--z) + var(--h)));
-}
-
-.box > .north,
-.box > .south {
-  width: var(--l);
-  height: var(--h);
-  transform-origin: 0 0;
-  transform: translateZ(var(--z)) rotateX(90deg);
-  filter: brightness(0.82);
-}
-
-.box > .south {
-  top: var(--w);
-  filter: brightness(0.7);
-}
-
-.box > .west,
-.box > .east {
-  width: var(--h);
-  height: var(--w);
-  transform-origin: 0 0;
-  transform: translateZ(var(--z)) rotateY(-90deg);
-  filter: brightness(0.6);
-}
-
-.box > .east {
-  left: var(--l);
-  filter: brightness(0.92);
-}
-
-.wheel {
-  --l: 8px;
-  --w: 3px;
-  --h: 8px;
-  --z: 0px;
-  --c: #16181d;
-}
-
-.wheel > i {
-  border-radius: 3px;
-}
-
-.w1 { --x: -22px; --y: -10px; }
-.w2 { --x: -12px; --y: -10px; }
-.w3 { --x: 13px; --y: -10px; }
-.w4 { --x: -22px; --y: 7px; }
-.w5 { --x: -12px; --y: 7px; }
-.w6 { --x: 13px; --y: 7px; }
-
-.chassis {
-  --x: -23px;
-  --y: -7px;
-  --l: 46px;
-  --w: 14px;
-  --h: 3px;
-  --z: 4px;
-  --c: #2b2f36;
-}
-
-.cargo {
-  --x: -23px;
-  --y: -9px;
-  --l: 31px;
-  --w: 18px;
-  --h: 19px;
-  --z: 7px;
-  --c: var(--cargo);
-}
-
-.cargo > .north,
-.cargo > .south {
-  background: linear-gradient(to bottom, var(--cargo) 40%, var(--cab) 40% 62%, var(--cargo) 62%);
-}
-
-.cab {
-  --x: 10px;
-  --y: -8.5px;
-  --l: 13px;
-  --w: 17px;
-  --h: 15px;
-  --z: 7px;
-  --c: var(--cab);
-}
-
-/* lanternas na traseira */
-.cargo > .west {
-  background:
-    linear-gradient(#e5484d, #e5484d) 3px 2px / 3px 4px no-repeat,
-    linear-gradient(#e5484d, #e5484d) 3px 12px / 3px 4px no-repeat,
-    var(--cargo);
-}
-
-/* o para-brisa fica na face da frente */
-.cab > .east {
-  background: linear-gradient(to right, var(--cab) 45%, #9fd4ff 45% 85%, var(--cab) 85%);
 }
 
 .truck-ping {
@@ -278,7 +159,8 @@
   opacity: 0;
 }
 
-.truck[data-state='offline'] .box > i {
+.truck[data-state='offline'] .box > i,
+.truck[data-state='offline'] .cyl > i {
   animation: blink 0.6s steps(2) infinite;
 }
 
