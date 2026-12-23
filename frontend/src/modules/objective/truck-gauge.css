@@ -1,0 +1,179 @@
+/* velocímetro em arco com o caminhão no meio */
+.gauge {
+  --state: #199e70;
+  width: 100%;
+  max-width: 500px;
+  padding: 18px 20px 20px;
+  color: var(--text);
+  background: #0f1215;
+  border: 1px solid #23272c;
+  border-radius: 16px;
+}
+
+.gauge-over { --state: #e66767; }
+.gauge-stopped { --state: #5d646c; }
+.gauge-offline { --state: #c98500; }
+
+.gauge-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.gauge-head strong {
+  font-weight: 600;
+}
+
+.gauge-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.gauge-status::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  background: var(--state);
+  border-radius: 50%;
+}
+
+/* ---------- arco ---------- */
+.gauge-dial {
+  position: relative;
+  container-type: inline-size;
+  margin-top: 10px;
+}
+
+.gauge-dial svg {
+  display: block;
+  width: 100%;
+}
+
+.gauge-track,
+.gauge-fill {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.gauge-track { stroke: #22272d; }
+
+.gauge-fill {
+  stroke: var(--state);
+  transition:
+    stroke-dasharray 0.25s linear,
+    stroke 0.2s;
+}
+
+.gauge-limit {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.gauge-speed {
+  fill: var(--text);
+  font-size: 46px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.gauge-note {
+  fill: var(--muted);
+  font-size: 11px;
+  text-anchor: middle;
+}
+
+/* ---------- caminhão ---------- */
+.gauge-stage {
+  --cab: #1f9d63;
+  --cargo: #e6eaec;
+  /* o desenho é em pixels; isto divide a largura do arco por 139px e dá 3,3 no tamanho cheio */
+  --zoom: tan(atan2(100cqw, 139px));
+  position: absolute;
+  inset: 0;
+  perspective: 196cqw;
+  pointer-events: none;
+}
+
+.gauge-floor,
+.gauge-turn,
+.gauge-truck {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+
+.gauge-floor {
+  left: 50%;
+  top: 58%;
+  transform: rotateX(66deg) scale3d(var(--zoom), var(--zoom), var(--zoom));
+}
+
+/* luz no chão, para o caminhão não parecer solto no ar */
+.gauge-floor::before {
+  content: '';
+  position: absolute;
+  inset: -46px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 13%), rgb(255 255 255 / 4%) 60%, transparent);
+}
+
+.gauge-turn {
+  animation: gauge-turn 16s linear infinite;
+}
+
+.gauge-truck {
+  transform: scale3d(var(--fit), var(--fit), var(--fit)) translateX(var(--center));
+}
+
+@keyframes gauge-turn {
+  from { transform: rotateZ(25deg); }
+  to { transform: rotateZ(385deg); }
+}
+
+/* ---------- números de baixo ---------- */
+.gauge-numbers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 16px 0 0;
+}
+
+.gauge-numbers > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 0 14px;
+  border-left: 1px solid #23272c;
+}
+
+.gauge-numbers > div:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.gauge .gauge-numbers dt {
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.gauge-numbers dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gauge-turn {
+    animation: none;
+    transform: rotateZ(25deg);
+  }
+
+  .gauge-fill {
+    transition: none;
+  }
+}

@@ -1,12 +1,15 @@
 import { useTruckSimulation } from '../simulation/useTruckSimulation'
 import { CompletingPhrase } from './CompletingPhrase'
 import { MapBackdrop } from './MapBackdrop'
-import { TachographDisc } from './TachographDisc'
 import { TopicBands } from './TopicBands'
+import { TruckGauge } from './TruckGauge'
 import './objective.css'
 
+/** quantas vezes a simulação anda mais rápido que o relógio */
+const TIME_SCALE = 3
+
 export function ObjectivePage({ onRegister }: { onRegister: () => void }) {
-  const { truckRef } = useTruckSimulation(3)
+  const { truckRef } = useTruckSimulation(TIME_SCALE)
 
   return (
     <div className="objective">
@@ -20,15 +23,9 @@ export function ObjectivePage({ onRegister }: { onRegister: () => void }) {
         <CompletingPhrase />
       </header>
 
-      <figure className="objective-disc">
-        <TachographDisc truckRef={truckRef} />
-        <figcaption>
-          Disco de tacógrafo simulado. Cada volta é um dia, acelerado para 2 minutos.
-          <span>
-            Linha branca: velocidade. Preta: acima de 60 km/h. Faixa grossa: em movimento. Zigue-zague:
-            distância.
-          </span>
-        </figcaption>
+      <figure className="objective-truck">
+        <TruckGauge truckRef={truckRef} timeScale={TIME_SCALE} />
+        <figcaption>Caminhão simulado. Os números contam desde que você abriu a página.</figcaption>
       </figure>
 
       <TopicBands onRegister={onRegister} />
