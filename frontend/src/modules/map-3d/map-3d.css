@@ -5,8 +5,8 @@
   --sky: #050a08;
   --tile-filter: invert(1) hue-rotate(100deg) brightness(1.05) saturate(0.8);
   --route: #3dfc9b;
-  --cargo: #cfeee0;
-  --cab: #3dfc9b;
+  --cargo: #e6eaec;
+  --cab: #1f9d63;
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -103,8 +103,8 @@
 
 .truck-shadow {
   position: absolute;
-  top: -11px;
-  height: 24px;
+  top: -10px;
+  height: 21px;
   border-radius: 8px;
   background: rgb(0 0 0 / 35%);
   filter: blur(4px);
@@ -159,8 +159,7 @@
   opacity: 0;
 }
 
-.truck[data-state='offline'] .box > i,
-.truck[data-state='offline'] .cyl > i {
+.truck[data-state='offline'] .face {
   animation: blink 0.6s steps(2) infinite;
 }
 

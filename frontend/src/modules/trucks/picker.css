@@ -12,8 +12,8 @@
 
 /* mesmo asfalto do pátio; fora do mapa é preciso definir as cores do caminhão */
 .truck-options {
-  --cab: #3dfc9b;
-  --cargo: #cfeee0;
+  --cab: #1f9d63;
+  --cargo: #e6eaec;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 2px;

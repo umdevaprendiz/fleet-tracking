@@ -9,7 +9,7 @@ export const TRUCK_SHAPES = [
   { id: 'bitrem', name: 'Bitrem graneleiro', rear: -44, front: 41, scale: 0.82 },
   { id: 'cegonha', name: 'Cegonha', rear: -44, front: 41, scale: 0.82 },
   { id: 'tanque', name: 'Tanque', rear: -25, front: 23, scale: 1 },
-  { id: 'basculante', name: 'Basculante', rear: -25, front: 23, scale: 1 },
+  { id: 'basculante', name: 'Basculante', rear: -26, front: 23, scale: 1 },
   { id: 'betoneira', name: 'Betoneira', rear: -31, front: 23, scale: 1 },
   { id: 'florestal', name: 'Florestal', rear: -34, front: 23, scale: 0.95 },
   { id: 'carroceria', name: 'Carroceria de madeira', rear: -26, front: 23, scale: 1 },
