@@ -1,10 +1,25 @@
 # Fleet Tracking and IoT Telemetry
 
-Back end for real-time fleet tracking. Simulated vehicles publish their position to Kafka, a Spring Boot processor validates, deduplicates and enriches each reading, applies business rules (speeding, virtual fences, prolonged stops, signal loss) and delivers the result to a live map over WebSocket.
+Real-time fleet tracking, with a Spring Boot back end and a React front end. Simulated vehicles publish their position to Kafka, the processor validates, deduplicates and enriches each reading, applies business rules (speeding, virtual fences, prolonged stops, signal loss) and delivers the result to a live map over WebSocket.
 
-> **Status: under development.** The domain model and the deduplication store exist. The local infrastructure, the simulator, the Kafka consumer, the rules and the API are still on the [roadmap](#roadmap). The [Running](#running) section says what works today.
+> **Status: under development.** The front end runs on its own, with a truck simulated in the browser and registrations kept in `localStorage`. On the back end, the domain model, the deduplication store, the Docker Compose infrastructure and the first two migrations exist. The simulator, the Kafka consumer, the rules and the API are still on the [roadmap](#roadmap), so the two sides are not connected yet.
+
+## Front end
+
+The interface is in Portuguese and has four tabs, in a side rail:
+
+| Tab | What it shows |
+|---|---|
+| Objetivo (goal) | What the software is for, with a speedometer around a turning 3D truck, over the 3D map |
+| Cadastro (registration) | Trucks registered by licence plate and parked in yard slots, each with a truck type |
+| Mapa ao vivo (live map) | A 3D map that follows the simulated truck `V-001`, the received positions and the alerts, plus a flat city view |
+| Funcionalidades (features) | The features of the system |
+
+There are 11 truck types, drawn with CSS 3D and inline SVG (no 3D library and no model files). The truck on the map changes to the next type on every page load. The type chosen at registration is saved, but the yard and the map do not use it yet.
 
 ## How it works
+
+This is the target design; the [roadmap](#roadmap) shows what exists.
 
 ```mermaid
 flowchart LR
@@ -25,6 +40,12 @@ flowchart LR
 5. **Rules:** each reading goes through the rules, which open, update or resolve alerts.
 6. **Delivery:** positions and alerts go out over STOMP, and the route history is written in batches to PostGIS.
 
+### Using it with real vehicles
+
+In a company, a GPS tracker with a SIM card (or an app on the driver's phone) would take the place of the simulator. Trackers should not reach Kafka directly: an ingestion gateway would receive their data, check that the device is registered to a vehicle, convert it to `TelemetryEvent` and publish it to `fleet.telemetry`. Everything from Kafka onwards stays the same. [Traccar](https://www.traccar.org/), which is open source, speaks the protocols of many trackers and can sit in front of the gateway.
+
+The gateway is not built and is not on the roadmap. Production use would also need authentication, a map tile provider suited to commercial use, and telling drivers that they are tracked (location is personal data under Brazil's LGPD).
+
 ## Stack
 
 | Layer | Technology |
@@ -37,7 +58,7 @@ flowchart LR
 | Migrations | Flyway |
 | Boilerplate | Lombok |
 | Build | Maven (Maven Wrapper included) |
-| Frontend (planned) | React + map, over STOMP |
+| Frontend | React 19, TypeScript, Vite, Leaflet with OpenStreetMap, Lucide icons, CSS 3D |
 
 ## Features
 
@@ -78,44 +99,76 @@ Using `vehicleId` as the key makes the readings of a single vehicle reach the sa
 
 ## Project structure
 
-A single Maven module, with classes organized by type under `com.example.fleet_tracking`:
+The back end is a single Maven module, with classes organized by type under `com.example.fleet_tracking`:
 
 ```
 src/main/java/com/example/fleet_tracking/
 ├── Enums/         domain states and types (AlertType, AlertStatus, VehicleStatus, GeofenceType...)
+├── config/        configuration (ClockConfig and FleetProperties, still empty)
 ├── exceptions/    domain exceptions (InvalidTransitionException)
 ├── models/        JPA entities (Vehicle, Geofence, Alert, Route)
 ├── records/       immutable types (AlertDetails and its variants, PositionRow)
 ├── repository/    data access (DedupStore, backed by Redis)
-└── services/      application logic (TelemetryProcessingService)
+└── services/      application logic (TelemetryProcessingService, still empty)
+
+src/main/resources/db/migration/    V1__extensions.sql, V2__vehicle.sql
 ```
 
-Folders not created yet: `controller/`, `config/` and `src/main/resources/db/migration/`.
+There is no `controller/` folder yet.
+
+The front end is organized by functionality:
+
+```
+frontend/src/
+├── App.tsx           side rail and the current page
+└── modules/
+    ├── navigation/   side rail
+    ├── objective/    first page
+    ├── vehicles/     registration and yard
+    ├── live-map/     live map page
+    ├── map-3d/       tilted 3D map and the truck on it
+    ├── trucks/       the truck models and the type picker
+    ├── simulation/   truck simulated in the browser
+    ├── telemetry/    received positions
+    ├── alerts/       alert list
+    ├── feature-list/ features page
+    └── themes/       earlier layout experiments, not in use
+```
 
 ## Running
 
-### Prerequisites
+### Front end
 
-- JDK 21 or later
-- Docker with Docker Compose
+Requires Node.js 20.19 or later in the 20 line, or 22.12 or later. It does not need the back end, only an internet connection for the map tiles.
+
+```powershell
+cd frontend
+npm install
+npm run dev
+```
+
+Then open `http://localhost:5173`. To check the code, use `npm run build` and `npm run lint`.
 
 ### Local infrastructure
 
-PostgreSQL with PostGIS, Redis and Kafka run in containers, defined in the `docker-compose.yaml` at the project root. That file is still being written.
+Requires Docker with Docker Compose.
 
 ```powershell
 docker compose up -d
 ```
 
-Addresses the application expects:
+The `docker-compose.yaml` at the project root starts PostgreSQL with PostGIS, Redis and Kafka (KRaft, a single node). A `kafka-init` container creates the topics and exits, and Kafka UI shows them in the browser.
 
 | Service | Address |
 |---|---|
-| PostgreSQL | `localhost:5432` |
+| PostgreSQL | `localhost:5432` (database, user and password: `fleet`) |
 | Redis | `localhost:6379` |
 | Kafka | `localhost:9092` |
+| Kafka UI | `http://localhost:8081` |
 
 ### Application
+
+Requires JDK 21 or later.
 
 ```powershell
 .\mvnw.cmd spring-boot:run
@@ -123,7 +176,7 @@ Addresses the application expects:
 
 On Linux and macOS, use `./mvnw spring-boot:run`.
 
-The `pom.xml` does not yet have the Kafka, Flyway, PostgreSQL driver and validation dependencies, and `application.properties` only sets the application name. For that reason the application does not start yet. Those pieces are part of step 1 of the roadmap.
+The application does not start yet: the `pom.xml` does not have the Kafka, Flyway, PostgreSQL driver and validation dependencies, `application.yml` is empty and `application.properties` only sets the application name. The migrations will run once Flyway is added. Those pieces are part of step 1 of the roadmap.
 
 ### Tests
 
@@ -135,7 +188,9 @@ The project compiles, but the only existing test, `contextLoads`, fails today wi
 
 ## Roadmap
 
-- [ ] **1. Setup:** `docker-compose.yaml`, `pom.xml` dependencies, `src/main/resources/application.yml`, Flyway migrations, configuration
+Back end:
+
+- [ ] **1. Setup:** `docker-compose.yaml` and the first two migrations are done; `pom.xml` dependencies, `application.yml` and configuration classes are missing
 - [ ] **2. Contracts and enums:** enums, records and entities are done; the message contracts (`TelemetryEvent`, DTOs) are missing
 - [ ] **3. Minimal simulator**
 - [ ] **4. Consumption, validation and DLQ**
@@ -147,12 +202,20 @@ The project compiles, but the only existing test, `contextLoads`, fails today wi
 - [ ] **10. History (PostGIS)**
 - [ ] **11. Quality and multiple instances**
 
+Front end:
+
+- [x] Goal page, registration with yard and live map with a browser simulation
+- [x] 11 truck types, changing on each page load
+- [x] Truck type picker at registration
+- [ ] Truck type in the vehicle details, the yard and the map
+- [ ] Connection to the back end (REST and STOMP)
+
 ## Design decisions
 
 - **A single Maven module.** The specification suggests three modules. A single one keeps the build and the navigation simpler while the project is small.
-- **Folders by class type**, instead of packages by feature.
+- **Folders by class type** on the back end, instead of packages by feature. The front end is the other way around, with one folder per functionality.
 - **Lombok.** `@Getter` and `@NoArgsConstructor(access = PROTECTED)` on entities, `@RequiredArgsConstructor` for dependency injection. `@Data` and `@Setter` are not used: state changes go through business methods (`Alert.acknowledge`, `Alert.resolve`, `Geofence.update`).
-- **Entities protect their own rules.** `Vehicle`, `Geofence` and `Alert` have constructors that set the defaults (generated id, active, status `OPEN`), so creation goes through them.
+- **Entities protect their own rules.** `Alert` and `Geofence` are created through static factory methods (`Alert.open`, `Geofence.create`) and `Vehicle` through its constructor, which set the defaults (generated id, active, status `OPEN`).
 - **`@Version` as `Long`.** With the id generated in the application, a null value is what tells Spring Data the entity is new and must be inserted.
 - **Deduplication in Redis**, not in the database: `SET NX` with a TTL is atomic and cheap, and a repeated reading causes no write to PostgreSQL.
 - **Layered architecture with a dependency rule.** Interfaces (ports) only at the I/O edges and only when needed, instead of a full hexagonal architecture.
