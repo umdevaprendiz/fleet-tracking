@@ -161,7 +161,7 @@ The `docker-compose.yaml` at the project root starts PostgreSQL with PostGIS, Re
 
 | Service | Address |
 |---|---|
-| PostgreSQL | `localhost:5432` (database, user and password: `fleet`) |
+| PostgreSQL | `localhost:5434` (database, user and password: `fleet`) |
 | Redis | `localhost:6379` |
 | Kafka | `localhost:9092` |
 | Kafka UI | `http://localhost:8081` |
