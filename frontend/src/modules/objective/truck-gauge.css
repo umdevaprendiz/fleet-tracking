@@ -1,16 +1,16 @@
 /* velocímetro em arco com o caminhão no meio */
 .gauge {
-  --state: #199e70;
+  --state: #00ff66;
   width: 100%;
   max-width: 500px;
   padding: 18px 20px 20px;
   color: var(--text);
   background: #0f1215;
-  border: 1px solid #23272c;
+  border: 1px solid #2c3034;
   border-radius: 16px;
 }
 
-.gauge-over { --state: #e66767; }
+.gauge-over { --state: #29bd00; }
 .gauge-stopped { --state: #5d646c; }
 .gauge-offline { --state: #c98500; }
 
