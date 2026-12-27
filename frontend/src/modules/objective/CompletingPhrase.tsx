@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 
 const ENDINGS = [
-  'onde está cada caminhão.',
-  'a que velocidade ele anda.',
-  'por onde ele passou.',
-  'quando algo sai do combinado.',
+  'Onde está cada caminhão.',
+  'A que velocidade ele anda.',
+  'Por onde ele passou.',
+  'Quando algo sai do combinado.',
 ]
 
 export function CompletingPhrase() {
