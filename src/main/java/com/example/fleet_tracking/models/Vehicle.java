@@ -1,9 +1,7 @@
 package com.example.fleet_tracking.models;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import com.example.fleet_tracking.Enums.TruckType;
+import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -42,12 +40,17 @@ public class Vehicle {
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
 
-    public Vehicle(String id, String plate, String model, Integer speedLimitKmh) {
+    @Enumerated(EnumType.STRING)
+    @Column(name = "truckType", length = 24, nullable = false)
+    private TruckType truck_type;
+
+    public Vehicle(String id, String plate, String model, Integer speedLimitKmh, TruckType truck_type) {
         this.id = id;
         this.plate = plate;
         this.model = model;
         this.speedLimitKmh = speedLimitKmh;
         this.active = true;
+        this.truck_type = truck_type;
     }
 
     public void activate() {
